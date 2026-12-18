@@ -222,8 +222,12 @@ const keys = {}; window.addEventListener('keydown', e => { keys[e.key] = 1; if (
 
 /* ---------- màn hình, bảng xếp hạng ---------- */
 const screenEl = $('screen'), card = $('card');
-function showCard(html) { card.innerHTML = html; screenEl.classList.remove('hidden'); card.scrollTop = 0; card.querySelectorAll('[data-act]').forEach(el => el.onclick = () => doAction(el.dataset.act, el)); const cb = $('optMusic'); if (cb) cb.onchange = () => setMusic(cb.checked); }
-function hideCard() { screenEl.classList.add('hidden'); }
+let autoT = null; function stopAuto(keep) { clearInterval(autoT); autoT = null; const nx = card.querySelector('[data-act=next] .autoN'); if (nx && !keep) nx.textContent = ''; }
+function armAuto() { const nx = card.querySelector('[data-act=next]'); if (!nx || opts.autoNext === false) return; const sp = document.createElement('small'); sp.className = 'autoN'; sp.style.cssText = 'opacity:.8;margin-left:6px;font-weight:600'; nx.appendChild(sp); let n = GAME.autoNextSec || 6;
+  const tick = () => { sp.textContent = `(tự qua sau ${n}s)`; if (n-- <= 0) { stopAuto(); if (!screenEl.classList.contains('hidden') && card.contains(nx)) nx.click(); } }; tick(); autoT = setInterval(tick, 1000);
+  const cancel = e => { if (nx.contains(e.target)) return; stopAuto(); }; card.addEventListener('pointerdown', cancel, { once: true }); card.addEventListener('input', cancel, { once: true }); card.addEventListener('keydown', cancel, { once: true }); }
+function showCard(html) { stopAuto(); card.innerHTML = html; screenEl.classList.remove('hidden'); card.scrollTop = 0; card.querySelectorAll('[data-act]').forEach(el => el.onclick = () => doAction(el.dataset.act, el)); const cb = $('optMusic'); if (cb) cb.onchange = () => setMusic(cb.checked); setTimeout(armAuto, 0); }
+function hideCard() { stopAuto(); screenEl.classList.add('hidden'); }
 function showLoading(a, b) { showCard(`<h2>⏳ ${a}</h2>${b ? `<p class="sub">${b}</p>` : ''}`); }
 let toastT = null; function toast(html, ms) { const el = $('toast'); el.innerHTML = html; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms || 3000); }
 function setHud(html) { $('hudL').innerHTML = html; }
@@ -281,7 +285,7 @@ function boot() { opts = loadLS(GAME.id + '_opts', { music: true }); prof = load
 'use strict';
 /* =====================================================================
    CHỢ QUÊ TÍNH NHẨM – tính tổng tiền hàng, rồi thối tiền lẻ cho khách.
-   10 phiên chợ, mỗi phiên 6 khách, khó dần.
+   20 phiên chợ, mỗi phiên 6 khách, khó dần.
    ===================================================================== */
 const GOODS = [
   ['🥬', 'Rau muống', 5, 'bó'], ['🌶️', 'Ớt', 4, 'lạng'], ['🥚', 'Trứng gà', 3, 'quả'], ['🌽', 'Ngô nếp', 6, 'bắp'], ['🧄', 'Tỏi', 8, 'củ'], ['🍠', 'Khoai lang', 12, 'cân'],
@@ -291,7 +295,7 @@ const GOODS = [
 const NOTES = [1, 2, 5, 10, 20, 50, 100, 200, 500];
 const NCOL = { 1: ['#b8a27a', '#7a6440'], 2: ['#a88466', '#6e4f36'], 5: ['#7fa0b8', '#3f6078'], 10: ['#d9b44a', '#8a6a1c'], 20: ['#4a86c8', '#1f4f86'], 50: ['#d8709a', '#8e2f58'], 100: ['#5fa85a', '#2e6b2a'], 200: ['#c8704a', '#7a3a1c'], 500: ['#3fb0b8', '#1b6a70'] };
 const PEOPLE = ['👵', '👴', '👩‍🌾', '🧑‍🌾', '👨‍🍳', '👩‍🏫', '🧒', '👨‍💼', '👩', '🧓'];
-const DAYS = 10, PER = 6;
+const DAYS = 20, PER = 6;
 const fmt = k => (k * 1000).toLocaleString('vi-VN') + 'đ';
 let day = 0, idx = 0, cust = null, phase = 'idle', tray = [], score = 0, mist = 0, dayMist = 0, combo = 0, choices = [], btns = [], drawer = [], trayR = {}, parts = [], floats = [], bgCv = null, L = {}, slide = 0, msg = null, patience = 1;
 const prog = loadLS('cqtn_prog', { stars: {}, best: {} });
@@ -299,10 +303,10 @@ const prog = loadLS('cqtn_prog', { stars: {}, best: {} });
 /* ---------------- khách hàng ---------------- */
 function newCustomer() {
   const d = day, R = Math.random, nItems = Math.min(4, 1 + Math.floor(d / 3) + (R() < 0.4 ? 1 : 0)), maxG = Math.min(GOODS.length, 7 + d), items = [];
-  const pool = GOODS.slice(0, maxG).sort(() => R() - 0.5); for (let i = 0; i < nItems; i++) { const g = pool[i], q = d >= 2 && g[2] <= 20 && R() < 0.5 ? 2 + Math.floor(R() * (d >= 5 ? 3 : 2)) : 1; items.push({ g, q }); }
+  const pool = GOODS.slice(0, maxG).sort(() => R() - 0.5); for (let i = 0; i < nItems; i++) { const g = pool[i], q = d >= 2 && g[2] <= 20 && R() < (d >= 10 ? 0.7 : 0.5) ? 2 + Math.floor(R() * (d >= 14 ? 5 : d >= 5 ? 3 : 2)) : 1; items.push({ g, q }); }
   const total = items.reduce((s, it) => s + it.g[2] * it.q, 0);
   // khách trả bằng tờ tiền nhỏ nhất đủ trả, đôi khi đưa thêm tờ lẻ
-  const big = NOTES.filter(n => n >= 10); let pay = big.find(n => n >= total) || 500; const paid = [pay]; if (pay - total > 0 && d >= 4 && R() < 0.35) { const extra = [1, 2, 5].find(n => (pay + n - total) % 5 === 0 && pay + n - total < pay); if (extra) { paid.push(extra); pay += extra; } } if (pay === total && R() < 0.5 && total < 500) { const b = big.find(n => n > total); if (b) { paid[0] = b; pay = b; } }
+  const big = NOTES.filter(n => n >= 10); let pay = big.find(n => n >= total) || 500; const paid = [pay]; if (pay - total > 0 && d >= 4 && R() < (d >= 10 ? 0.6 : 0.35)) { const extra = [1, 2, 5].find(n => (pay + n - total) % 5 === 0 && pay + n - total < pay); if (extra) { paid.push(extra); pay += extra; } } if (pay === total && R() < 0.5 && total < 500) { const b = big.find(n => n > total); if (b) { paid[0] = b; pay = b; } }
   cust = { who: PEOPLE[Math.floor(R() * PEOPLE.length)], items, total, pay, paid, x: 0 }; phase = 'total'; tray = []; slide = 0; patience = 1; msg = null;
   // 3 phương án tổng tiền (sai lệch kiểu hay nhầm)
   const set = new Set([total]); const traps = [total + 1, total - 1, total + 10, total - 10, total + 5, total - 5, total + 2, total - 2]; while (set.size < 3) { const v = traps[Math.floor(R() * traps.length)]; if (v > 0) set.add(v); } choices = [...set].sort(() => R() - 0.5);
