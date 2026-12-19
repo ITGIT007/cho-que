@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#7a9a5a">
 <title>Chợ Quê Tính Tiền – Cửa Hàng, Siêu Thị, Nhà Hàng & Kế Hoạch Chi Tiêu</title>
-<meta name="description" content="Game trí tuệ: bé làm người bán hàng qua cửa hàng, siêu thị, nhà hàng, chợ và khu vui chơi – tính tổng tiền, trả lại tiền xu cho khách. Thêm chế độ tự lập kế hoạch tiêu 500.000đ cho cả nhà. Chơi bằng bàn tay (MediaPipe) hoặc chuột/chạm.">
+<meta name="description" content="Game trí tuệ: bé làm người bán hàng qua cửa hàng, siêu thị, nhà hàng, chợ và khu vui chơi – tính tổng tiền, trả lại tiền thừa cho khách. Thêm chế độ tự lập kế hoạch tiêu 500.000đ cho cả nhà. Chơi bằng bàn tay (MediaPipe) hoặc chuột/chạm.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
@@ -476,7 +476,7 @@ function boot() { if (!document.fullscreenEnabled) document.body.classList.add('
 'use strict';
 /* =====================================================================
    CHỢ QUÊ TÍNH TIỀN – bé làm người bán hàng qua 5 khu: cửa hàng, siêu thị,
-   nhà hàng, chợ, khu vui chơi. Tính tổng tiền, trả lại tiền bằng tiền xu.
+   nhà hàng, chợ, khu vui chơi. Tính tổng tiền, trả lại tiền thừa bằng tờ tiền giấy.
    Chế độ thêm: Kế hoạch cuối tuần – tự chia 500.000đ cho cả nhà ăn, uống, chơi.
    ===================================================================== */
 const ZONES = [
@@ -522,7 +522,7 @@ function pickTotal(v) {
 }
 function giveChange() {
   if (phase !== 'change') return; const sum = tray.reduce((s, n) => s + n, 0), need = cust.pay - cust.total;
-  if (sum === need) { const bonus = tray.length <= decompose(need).length ? 40 : 0; score += 80 + Math.round(patience * 70) + bonus + combo * 5; combo++; sfx.right(); sfx.ching(); if (bonus) floats.push({ x: trayR.x + trayR.w / 2, y: trayR.y, txt: 'Ít xu nhất! +40', col: '#b9f6ca', life: 1.6 }); phase = 'pay'; done(); }
+  if (sum === need) { const bonus = tray.length <= decompose(need).length ? 40 : 0; score += 80 + Math.round(patience * 70) + bonus + combo * 5; combo++; sfx.right(); sfx.ching(); if (bonus) floats.push({ x: trayR.x + trayR.w / 2, y: trayR.y, txt: 'Ít tờ nhất! +40', col: '#b9f6ca', life: 1.6 }); phase = 'pay'; done(); }
   else { sfx.wrong(); mist++; dayMist++; combo = 0; patience = Math.max(0, patience - 0.2); say(sum < need ? `Còn thiếu ${fmt(need - sum)} đấy!` : `Thừa ${fmt(sum - need)} rồi, bớt ra nhé!`, 2.2); }
   updHud();
 }
@@ -543,8 +543,8 @@ function submitTotal() { let tot = 0, cnt = 0; for (const k in prog.best) { tot 
 function startDay(i) {
   mode = 'shop'; const oz = zi; lvI = i; zi = Math.floor(i / 5); idx = 0; score = 0; dayMist = 0; combo = 0; GAME.amb = ZONES[zi].amb; if (window.FX && app === 'play' && oz !== zi) FX.amb(GAME.amb);
   layout(); newCustomer(); banner = { t: 0, text: `${ZONES[zi].ic} ${ZONES[zi].n} – màn ${i % 5 + 1}/5` };
-  toast(i === 0 ? '🧮 Chạm vào đúng tổng tiền, rồi lấy tiền xu trong hộp để trả lại cho khách!' : i % 5 === 0 ? `${ZONES[zi].ic} Chào mừng tới ${ZONES[zi].n}!` : `${ZONES[zi].ic} Khách mua nhiều hơn rồi đấy!`, 3500);
-  if (window.FX) FX.handOnce('cqtn_xu', () => [{ from: () => { const b = btns.find(b => b.v === (cust && cust.total)); return b ? [b.x + b.w / 2, b.y + b.h / 2] : null; }, kind: 'tap', text: '🧮 Cộng giá các món rồi chạm vào đúng tổng tiền' }, { from: () => { const b = drawer[3]; return b ? [b.x + b.w / 2, b.y + b.h / 2] : null; }, kind: 'tap', text: '🪙 Khách đưa tiền: chạm đồng xu trong hộp để bỏ ra khay, đủ tiền trả lại thì bấm Đưa tiền trả lại' }], { icon: ctlMode === 'camera' ? '☝️' : '👆' });
+  toast(i === 0 ? '🧮 Chạm vào đúng tổng tiền, rồi lấy tờ tiền trong hộp để trả lại cho khách!' : i % 5 === 0 ? `${ZONES[zi].ic} Chào mừng tới ${ZONES[zi].n}!` : `${ZONES[zi].ic} Khách mua nhiều hơn rồi đấy!`, 3500);
+  if (window.FX) FX.handOnce('cqtn_xu', () => [{ from: () => { const b = btns.find(b => b.v === (cust && cust.total)); return b ? [b.x + b.w / 2, b.y + b.h / 2] : null; }, kind: 'tap', text: '🧮 Cộng giá các món rồi chạm vào đúng tổng tiền' }, { from: () => { const b = drawer[3]; return b ? [b.x + b.w / 2, b.y + b.h / 2] : null; }, kind: 'tap', text: '💵 Khách đưa tiền: chạm tờ tiền trong hộp để bỏ ra khay, đủ tiền trả lại thì bấm Đưa tiền trả lại' }], { icon: ctlMode === 'camera' ? '☝️' : '👆' });
 }
 function say(t, s) { msg = { t, life: s || 2 }; }
 function burst(x, y, col) { for (let i = 0; i < 8; i++) parts.push({ x, y, vx: rand(-140, 140), vy: rand(-200, -40), life: rand(0.5, 1), col, r: rand(2, 4) }); }
@@ -567,30 +567,30 @@ function layout() {
   layoutChoices();
 }
 function layoutChoices() { const n = choices.length, bw = Math.min(Math.max(150 * U, 100), (W - 40 * U) / 3.3), bh = Math.max(54 * U, 44), y = L.counterY - bh - 12 * U, x0 = (W > H * 1.05 ? W * 0.3 : W / 2) - (n * bw + (n - 1) * 10) / 2; btns = choices.map((v, i) => ({ v, x: Math.max(8, x0 + i * (bw + 10)), y, w: bw, h: bh })); }
-// vị trí các đồng xu trên khay trả lại
+// vị trí các tờ tiền trên khay trả lại
 function trayPos(n) {
   const T = trayR, top = Math.max(30 * U, 24), aw = T.w - 20 * U, ah = T.h - top - 8 * U; let r = Math.min(ah * 0.45, Math.max(34 * U, 26));
   for (; r > 8; r -= 1) { const cols = Math.floor(aw / (r * 2.15)), rows = Math.floor(ah / (r * 2.1)); if (cols * rows >= n) break; }
   const cols = Math.max(1, Math.floor(aw / (r * 2.15))); return Array.from({ length: n }, (_, i) => ({ x: T.x + 10 * U + r * 1.08 + (i % cols) * r * 2.15, y: T.y + top + r * 1.05 + Math.floor(i / cols) * r * 2.1, r }));
 }
 
-/* ---------------- đồng xu ---------------- */
+/* ---------------- tờ tiền ---------------- */
 const INK = '#2b1d12', CREAM = '#fff6df';
+const NOTE = { 1: '#c9b98c', 2: '#b98a63', 5: '#6f9fc8', 10: '#d6aa3e', 20: '#4a83c4', 50: '#d8708f', 100: '#5ea94d', 200: '#d9844f', 500: '#45aac4' };
+/* tờ tiền giấy (bé quen tiền giấy hơn tiền xu): vẽ vừa trong ô vuông cạnh 2r */
 function drawCoin(c, x, y, r, n, glow) {
-  const [l, d, a, core] = CC[n]; c.save(); c.translate(x, y);
-  c.fillStyle = INK; c.beginPath(); c.arc(0, r * 0.14, r, 0, TAU); c.fill();
+  const col = NOTE[n], w = r * 2, h = r * 1.22, rr = Math.max(3, r * 0.14); c.save(); c.translate(x, y);
+  c.fillStyle = INK; roundRect(c, -w / 2, -h / 2 + Math.max(2, r * 0.12), w, h, rr); c.fill();
   if (glow) { c.shadowColor = '#fff59d'; c.shadowBlur = 14; }
-  c.fillStyle = shadeHex(d, -0.15); c.beginPath(); c.arc(0, r * 0.07, r, 0, TAU); c.fill(); c.shadowBlur = 0;
-  const g = c.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.08, 0, 0, r); g.addColorStop(0, shadeHex(l, 0.4)); g.addColorStop(0.55, l); g.addColorStop(1, d); c.fillStyle = g; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill(); c.lineWidth = Math.max(1.5, r * 0.07); c.strokeStyle = INK; c.stroke();
-  c.strokeStyle = shadeHex(d, -0.05); c.lineWidth = Math.max(1, r * 0.04); for (let k = 0; k < 40; k++) { const t = k / 40 * TAU; c.beginPath(); c.moveTo(Math.cos(t) * r * 0.9, Math.sin(t) * r * 0.9); c.lineTo(Math.cos(t) * r * 0.99, Math.sin(t) * r * 0.99); c.stroke(); }
-  if (core) { const g2 = c.createRadialGradient(-r * 0.25, -r * 0.3, r * 0.05, 0, 0, r * 0.72); g2.addColorStop(0, shadeHex(core, 0.35)); g2.addColorStop(1, shadeHex(core, -0.2)); c.fillStyle = g2; c.beginPath(); c.arc(0, 0, r * 0.7, 0, TAU); c.fill(); }
-  c.strokeStyle = a; c.lineWidth = r * 0.08; c.beginPath(); c.arc(0, 0, r * 0.8, 0, TAU); c.stroke();
-  const txt = String(n), fs = r * (txt.length >= 3 ? 0.6 : txt.length === 2 ? 0.74 : 0.88); c.font = `800 ${fs}px "Baloo 2", "Segoe UI", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.fillStyle = 'rgba(255,255,255,0.55)'; c.fillText(txt, -fs * 0.04, -r * 0.1 - fs * 0.04); c.fillStyle = shadeHex(core ? core : d, -0.55); c.fillText(txt, 0, -r * 0.1);
-  c.font = `800 ${r * 0.22}px "Segoe UI", sans-serif`; c.fillText('nghìn', 0, r * 0.42);
-  c.globalAlpha = 0.35; c.strokeStyle = '#fff'; c.lineWidth = r * 0.07; c.beginPath(); c.arc(0, 0, r * 0.62, Math.PI * 1.1, Math.PI * 1.45); c.stroke(); c.globalAlpha = 1; c.restore();
+  const g = c.createLinearGradient(-w / 2, 0, w / 2, 0); g.addColorStop(0, shadeHex(col, 0.18)); g.addColorStop(0.5, shadeHex(col, 0.32)); g.addColorStop(1, col);
+  c.fillStyle = g; roundRect(c, -w / 2, -h / 2, w, h, rr); c.fill(); c.shadowBlur = 0; c.lineWidth = Math.max(1.5, r * 0.06); c.strokeStyle = INK; c.stroke();
+  c.strokeStyle = shadeHex(col, -0.35); c.lineWidth = Math.max(1, r * 0.035); roundRect(c, -w / 2 + r * 0.12, -h / 2 + r * 0.12, w - r * 0.24, h - r * 0.24, rr * 0.6); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,0.6)'; c.beginPath(); c.arc(-w / 2 + r * 0.32, -h / 2 + r * 0.32, r * 0.14, 0, TAU); c.fill(); c.beginPath(); c.arc(w / 2 - r * 0.32, h / 2 - r * 0.32, r * 0.14, 0, TAU); c.fill();
+  const txt = (n * 1000).toLocaleString('vi-VN'); let fs = r * 0.62; c.font = `800 ${fs}px "Baloo 2", "Segoe UI", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; const room = w * 0.84; if (c.measureText(txt).width > room) { fs *= room / c.measureText(txt).width; c.font = `800 ${fs}px "Baloo 2", "Segoe UI", sans-serif`; }
+  c.fillStyle = INK; c.fillText(txt, 0, -h * 0.1); c.font = `700 ${r * 0.26}px "Baloo 2", "Segoe UI", sans-serif`; c.fillText('đồng', 0, h * 0.26);
+  c.restore();
 }
-const coinR = (n, base) => base * (0.8 + 0.2 * COINS.indexOf(n) / 8);
+const coinR = (n, base) => base;
 
 /* ---------------- phông nền từng khu ---------------- */
 function stripes(g, ah, c1, c2) { for (let x = 0; x < W; x += 34 * U) { g.fillStyle = (x / (34 * U)) % 2 < 1 ? c1 : c2; g.fillRect(x, 0, 34 * U, ah); g.beginPath(); g.arc(x + 17 * U, ah, 17 * U, 0, Math.PI); g.fill(); g.lineWidth = 2.5; g.strokeStyle = INK; g.stroke(); } g.fillStyle = INK; g.fillRect(0, ah - 1, W, 2); }
@@ -635,7 +635,7 @@ function buildBg() {
   else if (zi === 2) { const y = G.y + G.h * 0.22, h = G.h * 0.55, s = Math.max(12, 18 * U); g.save(); roundRect(g, G.x, y, G.w, h, 10); g.clip(); for (let yy = y; yy < y + h; yy += s) for (let xx = G.x; xx < G.x + G.w; xx += s) { g.fillStyle = ((xx - G.x) / s + (yy - y) / s) % 2 < 1 ? '#e53935' : '#fff8f0'; g.fillRect(xx, yy, s, s); } g.restore(); g.strokeStyle = INK; g.lineWidth = 3; roundRect(g, G.x, y, G.w, h, 10); g.stroke(); }
   else if (zi === 0) { const y = G.y + G.h * 0.35, h = G.h * 0.35; g.fillStyle = INK; roundRect(g, G.x, y + 5, G.w, h, 12); g.fill(); g.fillStyle = '#e8b97a'; roundRect(g, G.x, y, G.w, h, 12); g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke(); }
   else { const y = G.y + G.h * 0.25, h = G.h * 0.5; g.fillStyle = INK; roundRect(g, G.x, y + 5, G.w, h, 14); g.fill(); g.fillStyle = '#fff59d'; roundRect(g, G.x, y, G.w, h, 14); g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke(); g.strokeStyle = '#ec407a'; g.setLineDash([8, 6]); g.lineWidth = 3; roundRect(g, G.x + 5, y + 5, G.w - 10, h - 10, 10); g.stroke(); g.setLineDash([]); }
-  // hộp tiền xu
+  // hộp tiền
   const D = L.drawer; g.fillStyle = INK; roundRect(g, D.x, D.y + 6, D.w, D.h, 14); g.fill(); const dg = g.createLinearGradient(0, D.y, 0, D.y + D.h); dg.addColorStop(0, '#d9904a'); dg.addColorStop(1, '#b8722f'); g.fillStyle = dg; roundRect(g, D.x, D.y, D.w, D.h, 14); g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke();
   for (const b of drawer) { if (b.give) continue; g.fillStyle = '#fbe3bf'; roundRect(g, b.x, b.y, b.w, b.h, 10); g.fill(); g.strokeStyle = INK; g.lineWidth = 2; g.stroke(); }
   // khay trả lại (đĩa nhôm)
@@ -669,11 +669,11 @@ function drawShop(c, t) {
   if (!L.drawer) return; if (!bgCv) buildBg(); c.drawImage(bgCv, 0, 0, W, H);
   drawCustomer(c, t); drawGoods(c, t);
   if (phase === 'total') for (const b of btns) { const hov = ptr.x >= b.x && ptr.x <= b.x + b.w && ptr.y >= b.y && ptr.y <= b.y + b.h; c.fillStyle = INK; roundRect(c, b.x, b.y + 5, b.w, b.h, 12); c.fill(); c.fillStyle = hov ? '#ffe27a' : CREAM; roundRect(c, b.x, b.y - (hov ? 2 : 0), b.w, b.h, 12); c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); c.fillStyle = INK; c.font = `800 ${Math.max(15, Math.min(22 * U, b.w * 0.14))}px "Baloo 2", "Segoe UI", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(fmt(b.v), b.x + b.w / 2, b.y + b.h / 2 + 1); }
-  if (phase === 'change' || phase === 'pay') { const r0 = Math.min(Math.max(30 * U, 18), W * 0.06); cust.paid.forEach((n, i) => drawCoin(c, L.cx - (cust.paid.length - 1) * r0 * 1.1 + i * r0 * 2.2, L.counterY - r0 * 0.9, coinR(n, r0), n));
+  if (phase === 'change' || phase === 'pay') { const r0 = Math.min(Math.max(30 * U, 26), W * 0.06 + 10); cust.paid.forEach((n, i) => drawCoin(c, L.cx - (cust.paid.length - 1) * r0 * 1.1 + i * r0 * 2.2, L.counterY - r0 * 0.9, coinR(n, r0), n));
     c.font = `700 ${Math.max(12, 14 * U)}px "Segoe UI", sans-serif`; c.textAlign = 'left'; c.textBaseline = 'middle'; c.lineWidth = 4; c.strokeStyle = 'rgba(40,20,5,0.75)'; c.fillStyle = '#fffdf6'; const tx = `Tổng ${fmt(cust.total)} · khách đưa ${fmt(cust.pay)}`; const lx = clamp(L.cx - c.measureText(tx).width / 2, 10, W - 10 - c.measureText(tx).width); c.strokeText(tx, lx, L.counterY + 18 * U); c.fillText(tx, lx, L.counterY + 18 * U); }
   for (const b of drawer) { const hov = ptr.x >= b.x && ptr.x <= b.x + b.w && ptr.y >= b.y && ptr.y <= b.y + b.h && phase === 'change';
     if (b.give) { const can = phase === 'change'; c.fillStyle = INK; roundRect(c, b.x, b.y + 4, b.w, b.h, 10); c.fill(); c.fillStyle = can ? (hov ? '#66bb6a' : '#43a047') : '#9e9e9e'; roundRect(c, b.x, b.y, b.w, b.h, 10); c.fill(); c.strokeStyle = INK; c.lineWidth = 2.5; c.stroke(); c.fillStyle = '#fff'; c.font = `800 ${Math.max(13, Math.min(17 * U, b.w * 0.1))}px "Baloo 2", "Segoe UI", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('✅ Đưa tiền', b.x + b.w / 2, b.y + b.h * 0.38); c.fillText('trả lại', b.x + b.w / 2, b.y + b.h * 0.66); continue; }
-    const r = coinR(b.n, Math.min(b.w * 0.4, b.h * 0.4)); for (let k = 2; k >= 0; k--) drawCoin(c, b.x + b.w / 2 + (k - 1) * r * 0.12, b.y + b.h / 2 + k * r * 0.1 - (hov ? 3 : 0), r, b.n, hov && k === 0); if (phase !== 'change') { c.fillStyle = 'rgba(251,227,191,0.55)'; roundRect(c, b.x, b.y, b.w, b.h, 10); c.fill(); } }
+    const r = Math.min(b.w * 0.42, b.h * 0.62); for (let k = 2; k >= 0; k--) drawCoin(c, b.x + b.w / 2 + (k - 1) * r * 0.12, b.y + b.h / 2 + k * r * 0.1 - (hov ? 3 : 0), r, b.n, hov && k === 0); if (phase !== 'change') { c.fillStyle = 'rgba(251,227,191,0.55)'; roundRect(c, b.x, b.y, b.w, b.h, 10); c.fill(); } }
   const T = trayR, sum = tray.reduce((s, n) => s + n, 0); trayPos(tray.length).forEach((p, i) => drawCoin(c, p.x, p.y, coinR(tray[i], p.r), tray[i]));
   c.fillStyle = INK; c.font = `800 ${Math.max(14, 17 * U)}px "Baloo 2", "Segoe UI", sans-serif`; c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText(phase === 'change' ? `Khay trả lại: ${fmt(sum)}` : 'Khay tiền trả lại', T.x + 16, T.y + 10);
 }
@@ -757,14 +757,14 @@ function drawPlan(c, t) { const u = Math.max(U, 0.8);
 const GAME = {
   id: 'cqtn', amb: 'market', title: '🧺 CHỢ QUÊ TÍNH TIỀN', hands: 1, tempo: 104, player: 'Người bán hàng', boardTitle: 'Tổng điểm các màn và kế hoạch', fmt: s => s + ' điểm', mode: 'shop',
   tempoMul: () => mode === 'shop' && (phase === 'total' || phase === 'change') ? 1 + (1 - patience) * 0.45 : 1,
-  camHint: '☝️ Ngón trỏ chỉ vào đồng xu · 🤏 chụm tay để chọn',
+  camHint: '☝️ Ngón trỏ chỉ vào tờ tiền · 🤏 chụm tay để chọn',
   menu() { GAME.mode = 'shop'; let cur = 0; while (cur < NLV - 1 && prog.stars[cur]) cur++; GAME.sel = cur;
     const cell = i => `<div class="${unlocked(i) ? '' : 'lock'} ${i === cur ? 'cur' : ''}" data-act="lv" data-i="${i}" title="${ZONES[Math.floor(i / 5)].n} – màn ${i % 5 + 1}">${unlocked(i) ? i + 1 : '🔒'}<small>${'★'.repeat(prog.stars[i] || 0) || '&nbsp;'}</small></div>`;
     showCard(`<h1>🧺 CHỢ QUÊ TÍNH TIỀN</h1><p class="sub">Bé làm người bán hàng ở cửa hàng, siêu thị, nhà hàng, chợ và khu vui chơi – tính tiền đúng, trả lại tiền xu cho khách</p>
       <div class="lv" style="grid-template-columns:auto repeat(5,1fr);max-height:none">${ZONES.map((Z, z) => `<b style="align-self:center;font-size:13px;text-align:left;padding-right:4px;white-space:nowrap">${Z.ic} ${Z.s}</b>${[0, 1, 2, 3, 4].map(k => cell(z * 5 + k)).join('')}`).join('')}</div>
       <div class="row"><button class="btn alt" data-act="planmenu" style="flex:1">🗓️ Kế hoạch cuối tuần – 500.000đ</button></div>${menuButtons()}
-      <ul class="how"><li>Khách đặt hàng lên quầy. Nhìn giá, <b>chọn đúng tổng tiền</b> trong 3 số.</li><li>Khách đưa tiền: chạm <b>đồng xu</b> trong hộp bỏ ra <b>khay trả lại</b> cho đủ, rồi bấm <b>Đưa tiền trả lại</b>. Chạm xu trên khay để lấy về.</li>
-      <li>Trả lại bằng ít xu nhất được thưởng. Làm nhanh khi khách còn kiên nhẫn (thanh xanh).</li><li><b>Kế hoạch cuối tuần</b>: bé có 500.000đ, tự chọn ăn – uống – chơi cho cả nhà mà không tiêu quá tiền.</li></ul>`); },
+      <ul class="how"><li>Khách đặt hàng lên quầy. Nhìn giá, <b>chọn đúng tổng tiền</b> trong 3 số.</li><li>Khách đưa tiền: chạm <b>tờ tiền</b> trong hộp bỏ ra <b>khay trả lại</b> cho đủ, rồi bấm <b>Đưa tiền trả lại</b>. Chạm xu trên khay để lấy về.</li>
+      <li>Trả lại bằng ít tờ tiền nhất được thưởng. Làm nhanh khi khách còn kiên nhẫn (thanh xanh).</li><li><b>Kế hoạch cuối tuần</b>: bé có 500.000đ, tự chọn ăn – uống – chơi cho cả nhà mà không tiêu quá tiền.</li></ul>`); },
   action(act, el) {
     if (act === 'lv') { const i = +el.dataset.i; if (!unlocked(i)) return; GAME.mode = 'shop'; GAME.sel = i; card.querySelectorAll('.lv div').forEach(d => d.classList.toggle('cur', +d.dataset.i === i)); return; }
     if (act === 'planmenu') { if (window.FX) { FX.ambStop(); FX.handStop(); } app = 'menu'; GAME.mode = 'plan'; GAME.psel = GAME.psel || 0; mode = 'plan';
