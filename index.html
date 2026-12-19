@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="9b7d7edb2475">
+<meta name="build" content="5a8e54764a57">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#7a9a5a">
 <title>Chợ Quê Tính Tiền – Cửa Hàng, Siêu Thị, Nhà Hàng & Kế Hoạch Chi Tiêu</title>
@@ -635,13 +635,13 @@ function newCustomer() {
 function pickTotal(v) {
   if (phase !== 'total') return; if (v === cust.total) { sfx.right(); combo++; score += 50 + Math.round(patience * 50); burst(L.cx, L.cy, '#ffd166'); if (zi === 1) sfx.beep();
     if (cust.pay === cust.total) { say('Vừa đủ tiền nhé! 👍', 1.6); phase = 'pay'; setTimeout(done, 900); } else { phase = 'change'; sfx.coin(); say(`Gửi ${fmt(cust.pay)}, trả lại giúp nhé!`, 3); } }
-  else { sfx.wrong(); mist++; dayMist++; combo = 0; say('Ơ, hình như chưa đúng đâu…', 1.6); patience = Math.max(0, patience - 0.25); }
+  else { sfx.wrong(); mist++; dayMist++; combo = 0; say('Ơ, hình như chưa đúng đâu…', 1.6); cust.tm = (cust.tm || 0) + 1; { const parts = cust.items.flatMap(it => Array(it.q).fill(fmt(it.g[2]))); toast(parts.length < 2 ? `🤔 Chỉ có 1 món, giá là ${fmt(cust.total)}.` : cust.tm >= 2 ? `🤔 Cộng giá từng món: ${parts.join(' + ')} = ${fmt(cust.total)}.` : `🤔 Bạn chọn ${fmt(v)}. Hãy cộng giá từng món: ${parts.join(' + ')} rồi chọn lại nhé.`, 5200); } patience = Math.max(0, patience - 0.25); }
   updHud();
 }
 function giveChange() {
   if (phase !== 'change') return; const sum = tray.reduce((s, n) => s + n, 0), need = cust.pay - cust.total;
   if (sum === need) { const bonus = tray.length <= decompose(need).length ? 40 : 0; score += 80 + Math.round(patience * 70) + bonus + combo * 5; combo++; sfx.right(); sfx.ching(); if (bonus) floats.push({ x: trayR.x + trayR.w / 2, y: trayR.y, txt: 'Ít tờ nhất! +40', col: '#b9f6ca', life: 1.6 }); phase = 'pay'; done(); }
-  else { sfx.wrong(); mist++; dayMist++; combo = 0; patience = Math.max(0, patience - 0.2); say(sum < need ? `Còn thiếu ${fmt(need - sum)} đấy!` : `Thừa ${fmt(sum - need)} rồi, bớt ra nhé!`, 2.2); }
+  else { sfx.wrong(); mist++; dayMist++; combo = 0; patience = Math.max(0, patience - 0.2); say(sum < need ? `Còn thiếu ${fmt(need - sum)} đấy!` : `Thừa ${fmt(sum - need)} rồi, bớt ra nhé!`, 2.2); toast(`🤔 Khách đưa ${fmt(cust.pay)}, hàng hết ${fmt(cust.total)}. Tiền thối là ${fmt(cust.pay)} − ${fmt(cust.total)} = ${fmt(need)}. Bạn đang đưa ${fmt(sum)}, ${sum < need ? 'còn thiếu ' + fmt(need - sum) : 'thừa ' + fmt(sum - need)}.`, 5200); }
   updHud();
 }
 function done() { const Z = ZONES[zi]; say(Z.thx[Math.floor(Math.random() * Z.thx.length)], 1.4); for (let i = 0; i < 16; i++) burst(L.cx, L.cy, ['#ffd166', '#b9f6ca', '#fff'][i % 3]); if (window.FX) FX.progress(idx + 1);
