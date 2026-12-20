@@ -2,11 +2,11 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="5a8e54764a57">
+<meta name="build" content="a19cf67c4e8c">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#7a9a5a">
 <title>Chợ Quê Tính Tiền – Cửa Hàng, Siêu Thị, Nhà Hàng & Kế Hoạch Chi Tiêu</title>
-<meta name="description" content="Game trí tuệ: bé làm người bán hàng qua cửa hàng, siêu thị, nhà hàng, chợ và khu vui chơi – tính tổng tiền, trả lại tiền thừa cho khách. Thêm bài học về tiền: rút tiền ở cây rút tiền, cần hay muốn, heo đất để dành, đếm tiền thối; và tự lập kế hoạch tiêu 500.000 đồng cho cả nhà. Chơi bằng bàn tay hoặc chuột/chạm.">
+<meta name="description" content="Game trí tuệ: làm người bán hàng qua cửa hàng, siêu thị, nhà hàng, chợ và khu vui chơi – tính tổng tiền, trả lại tiền thừa cho khách. Thêm bài học về tiền: rút tiền ở cây rút tiền, cần hay muốn, heo đất để dành, đếm tiền thối; và tự lập kế hoạch tiêu 500.000 đồng cho cả nhà. Chơi bằng bàn tay hoặc chuột/chạm.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
@@ -411,14 +411,14 @@ function kitMiss() { if (window.apfVibe) apfVibe([35, 45, 35]); missN++; idleT =
 // gợi ý tự bật chỉ chỉ hướng, không làm hộ; bấm 💡 mới hiện cách làm (và màn đó tối đa 2 sao)
 let kitHinted = false, nudgeAt = 0;
 function kitNudge() { if (app !== 'play' || performance.now() - nudgeAt < 6000) return; nudgeAt = performance.now(); let n = null; try { n = GAME.nudge ? GAME.nudge() : null; } catch (e) { }
-  toast('🤔 ' + (typeof n === 'string' && n ? n : 'Bé dừng lại một chút, quan sát thật kỹ rồi thử lại nhé!') + ' <small style="opacity:.75">(Cần thì bấm 💡)</small>', 5000); }
-function kitCap(s) { const r = kitHinted ? Math.min(s, 2) : s; if (window.apfCheer) setTimeout(() => { apfVibe([20, 40, 20, 40, 70]); apfCheer(r >= 3 ? 'Tuyệt vời! ⭐⭐⭐' : r === 2 ? 'Giỏi quá! ⭐⭐' : 'Cố lên nhé! ⭐'); }, 350); if (kitHinted && s > 2) setTimeout(() => toast('💡 Màn này bé đã dùng gợi ý nên được tối đa 2 sao. Chơi lại tự làm để lấy 3 sao nhé!', 4500), 900); kitHinted = false; return r; }
+  toast('🤔 ' + (typeof n === 'string' && n ? n : 'Dừng lại một chút, quan sát thật kỹ rồi thử lại nhé!') + ' <small style="opacity:.75">(Cần thì bấm 💡)</small>', 5000); }
+function kitCap(s) { const r = kitHinted ? Math.min(s, 2) : s; if (window.apfCheer) setTimeout(() => { apfVibe([20, 40, 20, 40, 70]); apfCheer(r >= 3 ? 'Tuyệt vời! ⭐⭐⭐' : r === 2 ? 'Giỏi quá! ⭐⭐' : 'Cố lên nhé! ⭐'); }, 350); if (kitHinted && s > 2) setTimeout(() => toast('💡 Màn này đã dùng gợi ý nên được tối đa 2 sao. Chơi lại tự làm để lấy 3 sao nhé!', 4500), 900); kitHinted = false; return r; }
 function kitUnlocked(st, i) { return i === 0 || st[i - 1] > 0 || st[i] > 0 || (i <= 4 && st[0] >= 3); }
 function kitGood() { if (window.apfVibe) apfVibe(14); missN = 0; idleT = 0; $('btnHint').classList.remove('pulse'); }
 function showHint(auto) { if (app !== 'play') return; if (!auto) kitHinted = true; kitSfx.click(); $('btnHint').classList.remove('pulse'); idleT = 0;
   let h = GAME.hint ? GAME.hint() : GAME.tutorial ? GAME.tutorial() : null; if (h === false) return; if (typeof h === 'string') return toast('💡 ' + h, 5000);
-  if (h && h.length && window.FX) { FX.hand(h, { loops: 2, icon: ctlMode === 'camera' ? '☝️' : '👆' }); if (auto) toast('💡 Gợi ý nhỏ cho bé nè!', 2200); }
-  else toast('💡 Bé thử quan sát kỹ lại từng chi tiết nhé!', 3000); }
+  if (h && h.length && window.FX) { FX.hand(h, { loops: 2, icon: ctlMode === 'camera' ? '☝️' : '👆' }); if (auto) toast('💡 Gợi ý nhỏ đây!', 2200); }
+  else toast('💡 Thử quan sát kỹ lại từng chi tiết nhé!', 3000); }
 let opts = { music: true }, prof = { name: '' }, board = { list: [] };
 function boardTable(list, me) { return list.length ? `<table class="lb">${list.map((e, i) => `<tr class="${e === me ? 'me' : ''}"><td>${['🥇', '🥈', '🥉'][i] || i + 1}</td><td>${escH(e.n)}${e.x ? ` <small style="opacity:.7">${escH(e.x)}</small>` : ''}</td><td>${GAME.fmt ? GAME.fmt(e.s) : e.s}</td></tr>`).join('')}</table>` : '<p class="sub">Chưa có ai</p>'; }
 // ghi điểm vào bảng; trả về html phần xếp hạng (ô nhập tên)
@@ -593,7 +593,7 @@ function boot() { if (!document.fullscreenEnabled) document.body.classList.add('
 <script>
 'use strict';
 /* =====================================================================
-   CHỢ QUÊ TÍNH TIỀN – bé làm người bán hàng qua 5 khu: cửa hàng, siêu thị,
+   CHỢ QUÊ TÍNH TIỀN – làm người bán hàng qua 5 khu: cửa hàng, siêu thị,
    nhà hàng, chợ, khu vui chơi. Tính tổng tiền, trả lại tiền thừa bằng tờ tiền giấy.
    Chế độ thêm: Kế hoạch cuối tuần – tự chia 500.000đ cho cả nhà ăn, uống, chơi.
    ===================================================================== */
@@ -695,7 +695,7 @@ function trayPos(n) {
 /* ---------------- tờ tiền ---------------- */
 const INK = '#2b1d12', CREAM = '#fff6df';
 const NOTE = { 1: '#c9b98c', 2: '#b98a63', 5: '#6f9fc8', 10: '#d6aa3e', 20: '#4a83c4', 50: '#d8708f', 100: '#5ea94d', 200: '#d9844f', 500: '#45aac4' };
-/* tờ tiền giấy (bé quen tiền giấy hơn tiền xu): vẽ vừa trong ô vuông cạnh 2r */
+/* tờ tiền giấy (trẻ quen tiền giấy hơn tiền xu): vẽ vừa trong ô vuông cạnh 2r */
 function drawCoin(c, x, y, r, n, glow) {
   const col = NOTE[n], w = r * 2, h = r * 1.22, rr = Math.max(3, r * 0.14); c.save(); c.translate(x, y);
   c.fillStyle = INK; roundRect(c, -w / 2, -h / 2 + Math.max(2, r * 0.12), w, h, rr); c.fill();
@@ -717,7 +717,7 @@ function shelfItems(g, x0, x1, y, R, pal, hmax) { let x = x0; while (x < x1) { c
 const BG = {
   0(g, cy, R) { const wl = g.createLinearGradient(0, 0, 0, cy); wl.addColorStop(0, '#f8e3b6'); wl.addColorStop(1, '#e0bd7c'); g.fillStyle = wl; g.fillRect(0, 0, W, cy);
     for (let r = 0; r < 3; r++) { const y = cy * (0.42 + r * 0.22); shelfItems(g, 0, W, y, R, ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#8e24aa', '#f06292'], 26); g.fillStyle = '#8a5a32'; g.fillRect(0, y, W, 9 * U); g.fillStyle = '#5d3a1e'; g.fillRect(0, y + 9 * U, W, 3 * U); }
-    g.fillStyle = 'rgba(255,240,210,0.3)'; g.fillRect(0, 0, W, cy); stripes(g, 40 * U, '#c62828', '#fff3e0'); sign(g, W > H * 1.05 ? W * 0.74 : W * 0.5, 62 * U, '🏪 Tạp hoá Bé Ngoan', '#6d3b1a', '#ffe082'); },
+    g.fillStyle = 'rgba(255,240,210,0.3)'; g.fillRect(0, 0, W, cy); stripes(g, 40 * U, '#c62828', '#fff3e0'); sign(g, W > H * 1.05 ? W * 0.74 : W * 0.5, 62 * U, '🏪 Tạp hoá Hoa Mai', '#6d3b1a', '#ffe082'); },
   1(g, cy, R) { const wl = g.createLinearGradient(0, 0, 0, cy); wl.addColorStop(0, '#f4f8fa'); wl.addColorStop(1, '#cfdde3'); g.fillStyle = wl; g.fillRect(0, 0, W, cy);
     for (let x = 30 * U; x < W; x += 160 * U) { const lg = g.createRadialGradient(x + 50 * U, 14 * U, 4, x + 50 * U, 14 * U, 90 * U); lg.addColorStop(0, 'rgba(255,255,255,0.9)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = lg; g.fillRect(x - 40 * U, 0, 180 * U, 110 * U); g.fillStyle = '#fff'; roundRect(g, x, 8 * U, 100 * U, 10 * U, 5); g.fill(); }
     for (let r = 0; r < 3; r++) { const y = cy * (0.45 + r * 0.2); shelfItems(g, 0, W, y, R, ['#ef5350', '#29b6f6', '#66bb6a', '#ffca28', '#ab47bc', '#ff7043', '#ffffff'], 20); g.fillStyle = '#90a4ae'; g.fillRect(0, y, W, 7 * U); g.fillStyle = '#fff'; for (let x = 10 * U; x < W; x += 60 * U) g.fillRect(x, y + 1, 26 * U, 5 * U); }
@@ -815,7 +815,7 @@ function planSpent() { const sc = SCEN[P.si]; let s = 0; for (const id of P.sel)
 function startPlan(i) {
   mode = 'plan'; P.si = i; P.sel = new Set(); P.won = false; P.shake = 0; bgCv = null; GAME.amb = 'garden'; parts = []; floats = []; layoutPlan(); updHud(); const sc = SCEN[i];
   banner = { t: 0, text: `${sc.ic} ${sc.t}` };
-  toast(`💰 Bé có ${fmt(BUDGET)} cho ${sc.n} người. Chọn món ăn, đồ uống và trò chơi${sc.keep ? `, nhớ để dành ${fmt(sc.keep)} ${sc.keepWhy}` : ''}!`, 5000);
+  toast(`💰 Em có ${fmt(BUDGET)} cho ${sc.n} người. Chọn món ăn, đồ uống và trò chơi${sc.keep ? `, nhớ để dành ${fmt(sc.keep)} ${sc.keepWhy}` : ''}!`, 5000);
   if (window.FX) FX.handOnce('cqtn_plan', () => [{ from: () => { const t = P.tiles[0]; return t ? [t.x + t.w / 2, t.y + t.h / 2] : null; }, kind: 'tap', text: '👆 Chạm vào món để thêm vào kế hoạch, chạm lần nữa để bỏ ra' }, { from: () => P.ok ? [P.ok.x + P.ok.w / 2, P.ok.y + P.ok.h / 2] : null, kind: 'tap', text: '✅ Đủ ăn, uống, chơi mà không quá tiền thì bấm Chốt kế hoạch' }], { icon: ctlMode === 'camera' ? '☝️' : '👆' });
 }
 function layoutPlan() { const u = Math.max(U, 0.8);
@@ -841,7 +841,7 @@ function confirmPlan() {
   setTimeout(() => { if (mode !== 'plan') return; app = 'over'; showCard(`<h2>🗓️ Kế hoạch ${sc.t} thật tuyệt!</h2><p style="font-size:42px;margin:4px 0">${'⭐'.repeat(st)}<span style="opacity:.25">${'⭐'.repeat(3 - st)}</span></p>
     <table style="width:100%;max-width:420px;margin:6px auto;font-size:14px;border-collapse:collapse">${rows}<tr><td colspan="2" style="border-top:1px solid rgba(255,255,255,.3);padding-top:4px">Tổng chi</td><td style="text-align:right;border-top:1px solid rgba(255,255,255,.3)"><b>${fmt(spent)}</b></td></tr></table>
     <div class="stats"><span class="stat">💰 Còn lại ${fmt(BUDGET - spent)}</span>${sc.keep ? `<span class="stat">🐷 Để dành ${fmt(sc.keep)} ${sc.keepWhy}</span>` : ''}</div>
-    <p class="sub">${st === 3 ? 'Dùng tiền rất khéo – vừa đủ cho cả nhà!' : 'Còn dư khá nhiều – bé có thể chọn thêm cho cả nhà vui hơn, hoặc bỏ heo đất để dành!'}</p>${r.html}
+    <p class="sub">${st === 3 ? 'Dùng tiền rất khéo – vừa đủ cho cả nhà!' : 'Còn dư khá nhiều – có thể chọn thêm cho cả nhà vui hơn, hoặc bỏ heo đất để dành!'}</p>${r.html}
     <div class="row">${P.si + 1 < SCEN.length ? `<button class="btn" data-act="next">▶ ${SCEN[P.si + 1].ic} ${SCEN[P.si + 1].t}</button>` : ''}<button class="btn ghost" data-act="replay">🔁 Lập lại</button><button class="btn ghost" data-act="planmenu">🗓️ Chọn chuyến khác</button></div>`);
     [0, 1, 2].forEach(i => i < st && setTimeout(() => kitSfx.star(i), 300 + i * 220)); }, 900);
 }
@@ -999,15 +999,15 @@ const GAME = {
   camHint: '☝️ Ngón trỏ chỉ vào tờ tiền · 🤏 chụm tay để chọn',
   menu() { GAME.mode = 'shop'; let cur = 0; while (cur < NLV - 1 && prog.stars[cur]) cur++; GAME.sel = cur;
     const cell = i => `<div class="${unlocked(i) ? '' : 'lock'} ${i === cur ? 'cur' : ''}" data-act="lv" data-i="${i}" title="${ZONES[Math.floor(i / 5)].n} – màn ${i % 5 + 1}">${unlocked(i) ? i + 1 : '🔒'}<small>${'★'.repeat(prog.stars[i] || 0) || '&nbsp;'}</small></div>`;
-    showCard(`<h1>🧺 CHỢ QUÊ TÍNH TIỀN</h1><p class="sub">Bé làm người bán hàng ở cửa hàng, siêu thị, nhà hàng, chợ và khu vui chơi – tính tiền đúng, trả lại tiền thừa cho khách</p>
+    showCard(`<h1>🧺 CHỢ QUÊ TÍNH TIỀN</h1><p class="sub">Em làm người bán hàng ở cửa hàng, siêu thị, nhà hàng, chợ và khu vui chơi – tính tiền đúng, trả lại tiền thừa cho khách</p>
       <div class="lv" style="grid-template-columns:auto repeat(5,1fr);max-height:none">${ZONES.map((Z, z) => `<b style="align-self:center;font-size:13px;text-align:left;padding-right:4px;white-space:nowrap">${Z.ic} ${Z.s}</b>${[0, 1, 2, 3, 4].map(k => cell(z * 5 + k)).join('')}`).join('')}</div>
       <div class="row"><button class="btn alt" data-act="moneymenu" style="flex:1">💰 Học về tiền: rút tiền, để dành, tiền thối</button></div><div class="row"><button class="btn alt" data-act="planmenu" style="flex:1">🗓️ Kế hoạch cuối tuần – 500.000đ</button></div>${menuButtons()}
       <ul class="how"><li>Khách đặt hàng lên quầy. Nhìn giá, <b>chọn đúng tổng tiền</b> trong 3 số.</li><li>Khách đưa tiền: chạm <b>tờ tiền</b> trong hộp bỏ ra <b>khay trả lại</b> cho đủ, rồi bấm <b>Đưa tiền trả lại</b>. Chạm tờ tiền trên khay để lấy về.</li>
-      <li>Trả lại bằng ít tờ tiền nhất được thưởng. Làm nhanh khi khách còn kiên nhẫn (thanh xanh).</li><li><b>Kế hoạch cuối tuần</b>: bé có 500.000đ, tự chọn ăn – uống – chơi cho cả nhà mà không tiêu quá tiền.</li></ul>`); },
+      <li>Trả lại bằng ít tờ tiền nhất được thưởng. Làm nhanh khi khách còn kiên nhẫn (thanh xanh).</li><li><b>Kế hoạch cuối tuần</b>: em có 500.000đ, tự chọn ăn – uống – chơi cho cả nhà mà không tiêu quá tiền.</li></ul>`); },
   action(act, el) {
     if (act === 'lv') { const i = +el.dataset.i; if (!unlocked(i)) return; GAME.mode = 'shop'; GAME.sel = i; card.querySelectorAll('.lv div').forEach(d => d.classList.toggle('cur', +d.dataset.i === i)); return; }
     if (act === 'planmenu') { if (window.FX) { FX.ambStop(); FX.handStop(); } app = 'menu'; GAME.mode = 'plan'; GAME.psel = GAME.psel || 0; mode = 'plan';
-      return showCard(`<h2>🗓️ Kế hoạch cuối tuần</h2><p class="sub">Bố mẹ cho bé <b>500.000đ</b>. Bé tự lập kế hoạch ăn, uống, vui chơi cho cả nhà – không được tiêu quá số tiền!</p>
+      return showCard(`<h2>🗓️ Kế hoạch cuối tuần</h2><p class="sub">Bố mẹ cho em <b>500.000đ</b>. Em tự lập kế hoạch ăn, uống, vui chơi cho cả nhà – không được tiêu quá số tiền!</p>
         <div class="lv" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr));max-height:none">${SCEN.map((s, i) => `<div class="${i === GAME.psel ? 'cur' : ''}" data-act="psel" data-i="${i}"><span style="font-size:26px">${s.ic}</span><br><span style="font-size:13px">${s.t} · ${s.n} người</span><small>${'★'.repeat(prog.plan[i] || 0) || '&nbsp;'}</small></div>`).join('')}</div>
         ${menuButtons()}<div class="row"><button class="btn ghost" data-act="menu">‹ Bán hàng</button></div>`); }
     if (act === 'moneymenu') { if (window.FX) { FX.ambStop(); FX.handStop(); } app = 'menu'; GAME.mode = 'money'; GAME.msel = GAME.msel || 0;
